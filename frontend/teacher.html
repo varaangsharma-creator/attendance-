@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>College Attendance System</h2>
+                <span class="role-badge teacher">Teacher Portal</span>
+            </div>
+            <div class="nav-user">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="nav-menu">
+                    <li class="active" data-tab="qr">QR Attendance</li>
+                    <li data-tab="manual">Manual Entry</li>
+                    <li data-tab="leaves">Medical Leaves</li>
+                    <li data-tab="events">Extra Classes</li>
+                    <li data-tab="reports">Reports</li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <!-- QR Attendance Tab -->
+                <div id="qrTab" class="tab-content active">
+                    <div class="card">
+                        <h3>Generate QR Code for Attendance</h3>
+                        <div class="form-group">
+                            <label>Select Course</label>
+                            <select id="courseSelect">
+                                <option value="">-- Select Course --</option>
+                            </select>
+                        </div>
+                        <button id="generateQRBtn" class="btn-primary">Generate QR Code</button>
+                        <div id="qrDisplay" class="qr-container"></div>
+                        <div id="qrExpiry" class="expiry-info"></div>
+                    </div>
+                </div>
+                
+                <!-- Manual Attendance Tab -->
+                <div id="manualTab" class="tab-content">
+                    <div class="card">
+                        <h3>Manual Attendance Entry</h3>
+                        <div class="form-group">
+                            <label>Select Student</label>
+                            <select id="manualStudentSelect">
+                                <option value="">-- Select Student --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Course</label>
+                            <select id="manualCourseSelect">
+                                <option value="">-- Select Course --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="manualStatusSelect">
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                            </select>
+                        </div>
+                        <button id="markManualBtn" class="btn-primary">Mark Attendance</button>
+                        <div id="manualResult" class="message-area"></div>
+                    </div>
+                </div>
+                
+                <!-- Medical Leaves Tab -->
+                <div id="leavesTab" class="tab-content">
+                    <div class="card">
+                        <h3>Pending Medical Leave Requests</h3>
+                        <div id="leaveRequestsList" class="requests-list"></div>
+                    </div>
+                </div>
+                
+                <!-- Extra Classes Tab -->
+                <div id="eventsTab" class="tab-content">
+                    <div class="card">
+                        <h3>Create Extra Class / Event</h3>
+                        <div class="form-group">
+                            <label>Event Name</label>
+                            <input type="text" id="eventName" placeholder="e.g., Workshop on AI">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Date</label>
+                                <input type="date" id="eventDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Start Time</label>
+                                <input type="time" id="eventStartTime">
+                            </div>
+                            <div class="form-group">
+                                <label>End Time</label>
+                                <input type="time" id="eventEndTime">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Venue</label>
+                            <input type="text" id="eventVenue" placeholder="e.g., Hall A, Room 101">
+                        </div>
+                        <button id="createEventBtn" class="btn-primary">Create Event</button>
+                        <div id="eventResult" class="message-area"></div>
+                    </div>
+                </div>
+                
+                <!-- Reports Tab -->
+                <div id="reportsTab" class="tab-content">
+                    <div class="card">
+                        <h3>Attendance Reports</h3>
+                        <div class="form-group">
+                            <label>Select Course</label>
+                            <select id="reportCourseSelect">
+                                <option value="">-- Select Course --</option>
+                            </select>
+                        </div>
+                        <button id="generateReportBtn" class="btn-primary">Generate Report</button>
+                        <div id="reportResult" class="report-container"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

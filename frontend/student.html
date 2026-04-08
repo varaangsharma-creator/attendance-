@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h2>College Attendance System</h2>
+                <span class="role-badge student">Student Portal</span>
+            </div>
+            <div class="nav-user">
+                <span id="userName"></span>
+                <button id="logoutBtn" class="btn-logout">Logout</button>
+            </div>
+        </nav>
+        
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="nav-menu">
+                    <li class="active" data-tab="attendance">My Attendance</li>
+                    <li data-tab="scan">Scan QR</li>
+                    <li data-tab="leave">Medical Leave</li>
+                    <li data-tab="events">Events</li>
+                    <li data-tab="notifications">Notifications</li>
+                </ul>
+            </div>
+            
+            <div class="main-content">
+                <!-- Attendance Tab -->
+                <div id="attendanceTab" class="tab-content active">
+                    <div class="card">
+                        <h3>Course-wise Attendance</h3>
+                        <div id="attendanceStats" class="stats-grid"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Recent Attendance Records</h3>
+                        <div id="attendanceList" class="attendance-list"></div>
+                    </div>
+                </div>
+                
+                <!-- Scan QR Tab -->
+                <div id="scanTab" class="tab-content">
+                    <div class="card">
+                        <h3>Scan QR Code</h3>
+                        <p class="info-text">Point your camera at the QR code displayed by your teacher</p>
+                        <div id="reader" class="scanner-container"></div>
+                        <div id="scanResult" class="message-area"></div>
+                    </div>
+                </div>
+                
+                <!-- Medical Leave Tab -->
+                <div id="leaveTab" class="tab-content">
+                    <div class="card">
+                        <h3>Apply for Medical Leave</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>From Date</label>
+                                <input type="date" id="leaveStartDate">
+                            </div>
+                            <div class="form-group">
+                                <label>To Date</label>
+                                <input type="date" id="leaveEndDate">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Reason</label>
+                            <textarea id="leaveReason" rows="4" placeholder="Describe your medical condition..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Upload Medical Certificate (Optional)</label>
+                            <input type="file" id="leaveCertificate" accept=".pdf,.jpg,.png">
+                        </div>
+                        <button id="applyLeaveBtn" class="btn-primary">Submit Request</button>
+                        <div id="leaveResult" class="message-area"></div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>My Leave Requests</h3>
+                        <div id="leaveHistory" class="leave-history"></div>
+                    </div>
+                </div>
+                
+                <!-- Events Tab -->
+                <div id="eventsTab" class="tab-content">
+                    <div class="card">
+                        <h3>Upcoming Events & Extra Classes</h3>
+                        <div id="eventsList" class="events-list"></div>
+                    </div>
+                </div>
+                
+                <!-- Notifications Tab -->
+                <div id="notificationsTab" class="tab-content">
+                    <div class="card">
+                        <h3>Notifications</h3>
+                        <div id="notificationsList" class="notifications-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
